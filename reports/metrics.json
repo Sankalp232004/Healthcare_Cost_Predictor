@@ -1,0 +1,274 @@
+{
+  "dataset": {
+    "rows": 50000,
+    "train_rows": 40000,
+    "test_rows": 10000,
+    "seed": 42,
+    "missing_age_count": 750,
+    "missing_payer_count": 1000,
+    "mean_total_charges": 29774.5,
+    "median_total_charges": 24837.08
+  },
+  "cv_results": {
+    "dummy_median": {
+      "cv_rmse_mean": 19759.56,
+      "cv_rmse_std": 373.25,
+      "cv_mae_mean": 13548.31,
+      "cv_mape_mean": 53.27,
+      "cv_r2_mean": -0.0691
+    },
+    "ridge_linear": {
+      "cv_rmse_mean": 6535.59,
+      "cv_rmse_std": 168.97,
+      "cv_mae_mean": 4617.99,
+      "cv_mape_mean": 19.5,
+      "cv_r2_mean": 0.883
+    },
+    "ridge_log_target": {
+      "cv_rmse_mean": 8993.31,
+      "cv_rmse_std": 307.04,
+      "cv_mae_mean": 4453.99,
+      "cv_mape_mean": 14.2,
+      "cv_r2_mean": 0.7786
+    },
+    "random_forest": {
+      "cv_rmse_mean": 5541.64,
+      "cv_rmse_std": 148.16,
+      "cv_mae_mean": 3704.41,
+      "cv_mape_mean": 12.81,
+      "cv_r2_mean": 0.9159
+    },
+    "hist_gradient_boosting_log": {
+      "cv_rmse_mean": 5111.4,
+      "cv_rmse_std": 115.74,
+      "cv_mae_mean": 3417.81,
+      "cv_mape_mean": 11.6,
+      "cv_r2_mean": 0.9285
+    }
+  },
+  "best_model": "hist_gradient_boosting_log",
+  "test_metrics": {
+    "rmse": 4948.64,
+    "mae": 3336.76,
+    "mape_pct": 11.56,
+    "r2": 0.9281
+  },
+  "prediction_interval": {
+    "target_coverage_pct": 90.0,
+    "empirical_coverage_pct": 89.96,
+    "avg_interval_width": 14894.82
+  },
+  "feature_importance": [
+    {
+      "feature": "LengthOfStay",
+      "importance_mean": 0.6781,
+      "importance_std": 0.0196
+    },
+    {
+      "feature": "Diagnosis",
+      "importance_mean": 0.4378,
+      "importance_std": 0.0091
+    },
+    {
+      "feature": "HospitalTier",
+      "importance_mean": 0.1463,
+      "importance_std": 0.0045
+    },
+    {
+      "feature": "ICUStay",
+      "importance_mean": 0.1107,
+      "importance_std": 0.0047
+    },
+    {
+      "feature": "PayerType",
+      "importance_mean": 0.0675,
+      "importance_std": 0.0031
+    },
+    {
+      "feature": "Comorbidities",
+      "importance_mean": 0.0219,
+      "importance_std": 0.0005
+    },
+    {
+      "feature": "Age",
+      "importance_mean": 0.0075,
+      "importance_std": 0.0007
+    },
+    {
+      "feature": "AdmissionType",
+      "importance_mean": 0.0065,
+      "importance_std": 0.0007
+    }
+  ],
+  "subgroup_audit": {
+    "diagnosis": [
+      {
+        "group": "Stroke",
+        "n": 1105,
+        "mean_actual": 55043.76,
+        "mean_predicted": 54375.65,
+        "mae": 6282.39,
+        "mape_pct": 11.5,
+        "bias_pct": -1.21
+      },
+      {
+        "group": "Heart Failure",
+        "n": 1845,
+        "mean_actual": 38117.28,
+        "mean_predicted": 37714.32,
+        "mae": 4333.55,
+        "mape_pct": 11.6,
+        "bias_pct": -1.06
+      },
+      {
+        "group": "Hip Replacement",
+        "n": 1486,
+        "mean_actual": 35070.95,
+        "mean_predicted": 34565.28,
+        "mae": 3814.49,
+        "mape_pct": 11.26,
+        "bias_pct": -1.44
+      },
+      {
+        "group": "Pneumonia",
+        "n": 1983,
+        "mean_actual": 23621.99,
+        "mean_predicted": 23344.23,
+        "mae": 2724.93,
+        "mape_pct": 11.61,
+        "bias_pct": -1.18
+      },
+      {
+        "group": "Diabetes Complications",
+        "n": 2361,
+        "mean_actual": 19943.24,
+        "mean_predicted": 19959.99,
+        "mae": 2308.81,
+        "mape_pct": 11.78,
+        "bias_pct": 0.08
+      },
+      {
+        "group": "Appendicitis",
+        "n": 1220,
+        "mean_actual": 13773.84,
+        "mean_predicted": 13684.67,
+        "mae": 1563.29,
+        "mape_pct": 11.43,
+        "bias_pct": -0.65
+      }
+    ],
+    "payer_type": [
+      {
+        "group": "Commercial",
+        "n": 3711,
+        "mean_actual": 32927.56,
+        "mean_predicted": 32435.76,
+        "mae": 3727.89,
+        "mape_pct": 11.4,
+        "bias_pct": -1.49
+      },
+      {
+        "group": "Corporate TPA",
+        "n": 1367,
+        "mean_actual": 30215.8,
+        "mean_predicted": 29808.2,
+        "mae": 3337.93,
+        "mape_pct": 11.17,
+        "bias_pct": -1.35
+      },
+      {
+        "group": "Self-Pay",
+        "n": 1376,
+        "mean_actual": 28393.59,
+        "mean_predicted": 28412.85,
+        "mae": 3194.62,
+        "mape_pct": 11.77,
+        "bias_pct": 0.07
+      },
+      {
+        "group": "Government",
+        "n": 3362,
+        "mean_actual": 25532.86,
+        "mean_predicted": 25250.8,
+        "mae": 2889.21,
+        "mape_pct": 11.45,
+        "bias_pct": -1.1
+      }
+    ],
+    "age_group": [
+      {
+        "group": "80+",
+        "n": 796,
+        "mean_actual": 33076.95,
+        "mean_predicted": 33133.41,
+        "mae": 3612.12,
+        "mape_pct": 11.47,
+        "bias_pct": 0.17
+      },
+      {
+        "group": "65-79",
+        "n": 2204,
+        "mean_actual": 31738.86,
+        "mean_predicted": 31272.2,
+        "mae": 3554.36,
+        "mape_pct": 11.47,
+        "bias_pct": -1.47
+      },
+      {
+        "group": "50-64",
+        "n": 3349,
+        "mean_actual": 29452.92,
+        "mean_predicted": 29141.5,
+        "mae": 3320.71,
+        "mape_pct": 11.45,
+        "bias_pct": -1.06
+      },
+      {
+        "group": "35-49",
+        "n": 2491,
+        "mean_actual": 28067.22,
+        "mean_predicted": 27785.21,
+        "mae": 3262.96,
+        "mape_pct": 11.64,
+        "bias_pct": -1.0
+      },
+      {
+        "group": "18-34",
+        "n": 1014,
+        "mean_actual": 24780.06,
+        "mean_predicted": 24691.18,
+        "mae": 2921.61,
+        "mape_pct": 12.03,
+        "bias_pct": -0.36
+      }
+    ]
+  },
+  "los_savings_simulation": {
+    "reduction_days": 1,
+    "eligible_stays_in_test": 4370,
+    "avg_saving_per_stay": 2632.79,
+    "total_saving_test_cohort": 11505294.63,
+    "saving_pct_of_eligible_spend": 6.39,
+    "annualized_per_10k_eligible_stays": 26327905.34,
+    "by_diagnosis": [
+      {
+        "diagnosis": "Heart Failure",
+        "eligible_stays": 1834,
+        "avg_saving_per_stay": 2244.3,
+        "total_test_cohort_saving": 4116054.78
+      },
+      {
+        "diagnosis": "Stroke",
+        "eligible_stays": 1104,
+        "avg_saving_per_stay": 2684.65,
+        "total_test_cohort_saving": 2963850.66
+      },
+      {
+        "diagnosis": "Hip Replacement",
+        "eligible_stays": 1432,
+        "avg_saving_per_stay": 3090.36,
+        "total_test_cohort_saving": 4425389.19
+      }
+    ]
+  }
+}
